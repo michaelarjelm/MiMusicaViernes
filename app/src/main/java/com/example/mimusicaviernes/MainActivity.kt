@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import android.widget.EditText
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -25,39 +24,38 @@ class MainActivity : AppCompatActivity() {
 
     fun IngresarOnClick(view: View)
     {
-        // region Variables
-        val edtCorreo=findViewById<EditText>(R.id.edtCorreo)
-        val edtClave=findViewById<EditText>(R.id.edtClave)
-
+        //region Variables
+        val edtCorreo = findViewById<EditText>(R.id.edtCorreoLogin)
+        val edtClave = findViewById<EditText>(R.id.edtClaveLogin)
         val correo = edtCorreo.text.toString()
         val clave = edtClave.text.toString()
-
         //endregion
         //region validaciones
-        if (correo.isEmpty())
+        if(correo.isEmpty())
         {
-            edtCorreo.error="El correo es obligatorio"
+            edtCorreo.error="Debes ingresar un correo"
             edtCorreo.requestFocus()
             return
         }
-
-        if(!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-            edtCorreo.error="El formato del correo no es válido"
+        if(!Patterns.EMAIL_ADDRESS.matcher(correo).matches())
+        {
+            edtCorreo.error = "El correo es válido"
             edtCorreo.requestFocus()
             return
         }
         if(clave.length<6)
         {
-            edtClave.error="Minimo 6 caracteres"
+            edtClave.error = "La clave debe ser de mínimo 6 caracteres"
             edtClave.requestFocus()
             return
         }
         //endregion
+
         val intent = Intent(this, ListaActivity::class.java)
         startActivity(intent)
     }
 
-    fun txtRegistroOnClick(view: View)
+    fun txtRegistroOnclick(view: View)
     {
         val intent = Intent(this, RegistroActivity::class.java)
         startActivity(intent)

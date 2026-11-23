@@ -13,7 +13,7 @@ class IAActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_iaactivity)
+        setContentView(R.layout.activity_ia)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -21,11 +21,23 @@ class IAActivity : AppCompatActivity() {
         }
     }
 
+    fun btnVolverOnClick(view: View)
+    {
+        finish()
+    }
+
     fun btnGenerarOnClick(view: View)
     {
         val edtAnimo = findViewById<EditText>(R.id.edtAnimoIA)
         val txtRespuesta = findViewById<TextView>(R.id.txtRespuestaIA)
         val animo = edtAnimo.text.toString().trim()
+
+        if(animo.isEmpty())
+        {
+            edtAnimo.error = "Coméntanos como te sientes"
+            edtAnimo.requestFocus()
+            return
+        }
 
         txtRespuesta.text = "Buscando canciones para: $animo"
     }

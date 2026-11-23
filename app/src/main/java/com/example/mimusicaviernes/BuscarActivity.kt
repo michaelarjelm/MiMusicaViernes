@@ -1,6 +1,10 @@
 package com.example.mimusicaviernes
 
 import android.os.Bundle
+import android.view.View
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -16,5 +20,20 @@ class BuscarActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    fun btnBuscarOnClick(view: View) {
+        val edtBusqueda = findViewById<EditText>(R.id.edtBusquedaBuscar)
+        val spnTipo = findViewById<Spinner>(R.id.spnTipoBusqueda)
+        val busqueda = edtBusqueda.text.toString().trim()
+        val tipo = spnTipo.selectedItem.toString()
+
+        if (busqueda.isEmpty()) {
+            edtBusqueda.error = "Escribe qué quieres buscar"
+            edtBusqueda.requestFocus()
+            return
+        }
+
+        Toast.makeText(this, "$tipo: $busqueda", Toast.LENGTH_SHORT).show()
     }
 }

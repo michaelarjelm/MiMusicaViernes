@@ -31,4 +31,18 @@ class ListaActivity : AppCompatActivity() {
         val intent = Intent(this, IAActivity::class.java)
         startActivity(intent)
     }
+
+    fun btnSalirOnClick(view: View)
+    {
+        finish()
+    }
+
+    fun filaOnClick(view: View)
+    {
+        val datos = view.tag.toString().split(";")
+        val intent = Intent (this, DetalleActivity::class.java)
+        intent.putExtra("cancion", datos[0])
+        intent.putExtra("artista", datos[1])
+        startActivity(intent)
+    }
 }
