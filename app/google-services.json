@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "847447611905",
+    "project_id": "mimusicaapp4000",
+    "storage_bucket": "mimusicaapp4000.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:847447611905:android:c4113b71fef885d62f7e00",
+        "android_client_info": {
+          "package_name": "com.example.mimusicaviernes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIJerFafodcs4f7HBFZFtm2NSl4LIi9YM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
