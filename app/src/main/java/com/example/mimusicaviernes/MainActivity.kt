@@ -5,10 +5,13 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import android.widget.EditText
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,9 +53,21 @@ class MainActivity : AppCompatActivity() {
             return
         }
         //endregion
+        val auth = FirebaseAuth.getInstance()
+        auth.signInWithEmailAndPassword(correo,clave)
+            .addOnCompleteListener(this) {entregado->
+                if(entregado.isSuccessful)
+                {
+                    Toast.makeText(this,"Hola, $correo", Toast.LENGTH_LONG).show()
+                    val intent = Intent(this, ListaActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }else{
+                    Toast.makeText(this, "Correo o contraseña incorrectos", Toast.LENGTH_LONG).show()
 
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
+                }
+            }
+
     }
 
     fun txtRegistroOnclick(view: View)
