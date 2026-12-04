@@ -51,6 +51,14 @@
 
         </LinearLayout>
 
+        <Button
+            android:id="@+id/btnNuevaBuscar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:onClick="btnNuevaOnClick"
+            android:text="@string/buscar_nueva" />
+
     </LinearLayout>
 
     <TextView

@@ -1,5 +1,6 @@
 package com.example.mimusicaviernes
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -35,5 +36,13 @@ class BuscarActivity : AppCompatActivity() {
         }
 
         Toast.makeText(this, "$tipo: $busqueda", Toast.LENGTH_SHORT).show()
+    }
+
+    fun btnNuevaOnClick(view: View)
+    {
+        val intent = Intent(this, NuevaCancionActivity::class.java)
+        startActivity(intent)
+        finish()
+
     }
 }
