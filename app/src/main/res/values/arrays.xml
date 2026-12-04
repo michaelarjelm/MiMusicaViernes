@@ -4,4 +4,13 @@
         <item>Por canción</item>
         <item>Por artista</item>
     </string-array>
+
+    <string-array name="generos">
+        <item>Rock</item>
+        <item>Pop</item>
+        <item>Urbano</item>
+        <item>Folclor</item>
+        <item>Salsa</item>
+        <item>Alternativa</item>
+    </string-array>
 </resources>

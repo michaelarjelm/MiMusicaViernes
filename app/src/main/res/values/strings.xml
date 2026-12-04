@@ -64,4 +64,13 @@
     <string name="ia_boton">Generar playlist</string>
     <string name="ia_tu_playlist">Tu playlist</string>
     <string name="ia_respuesta_ejemplo">Para estudiar tranquilo:\n\n1. Fix You, Coldplay\n2. Gracias a la Vida, Violeta Parra\n3. Tren al Sur, Los Prisioneros</string>
+
+    <!-- Nueva canción -->
+    <string name="buscar_nueva">¿No la encuentras? Agrégala a mano</string>
+    <string name="nueva_titulo">Nueva canción</string>
+    <string name="nueva_hint_titulo">Título</string>
+    <string name="nueva_hint_artista">Artista</string>
+    <string name="nueva_genero">Género</string>
+    <string name="nueva_guardar">Guardar</string>
+    <string name="nueva_cancelar">Cancelar</string>
 </resources>
