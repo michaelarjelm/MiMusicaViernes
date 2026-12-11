@@ -8,6 +8,8 @@ import androidx.activity.enableEdgeToEdge // Importa enableEdgeToEdge para habil
 import androidx.appcompat.app.AppCompatActivity // Importa AppCompatActivity como clase base de la actividad
 import androidx.core.view.ViewCompat // Importa ViewCompat para gestionar los márgenes de las barras del sistema
 import androidx.core.view.WindowInsetsCompat // Importa WindowInsetsCompat para leer los insets del sistema
+import com.google.firebase.auth.FirebaseAuth // Importa FirebaseAuth para obtener el UID del usuario conectado
+import com.google.firebase.firestore.FirebaseFirestore // Importa FirebaseFirestore para eliminar la canción en la nube
 
 class DetalleActivity : AppCompatActivity() { // Declara la actividad que muestra el detalle de una canción
     override fun onCreate(savedInstanceState: Bundle?) { // Método ejecutado al crear la actividad
@@ -38,8 +40,22 @@ class DetalleActivity : AppCompatActivity() { // Declara la actividad que muestr
 
     fun btnEliminarOnClick(view: View) // Método ejecutado al pulsar el botón de eliminar canción
     { // Abre el bloque de btnEliminarOnClick
-        Toast.makeText(this, "Canción eliminada", Toast.LENGTH_SHORT).show() // Muestra un mensaje confirmando la eliminación
-        finish() // Cierra DetalleActivity y vuelve a la pantalla anterior
+        val id = intent.getStringExtra("id")!! // Recupera el ID del documento enviado desde la lista
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid // Obtiene el UID del usuario conectado
+        val db = FirebaseFirestore.getInstance() // Obtiene la instancia de la base de datos Firestore
+        db.collection("usuarios").document(uid).collection("canciones") // Entra a las canciones de ese usuario
+            .document(id) // Elige el documento de esta canción por su ID
+            .delete() // Pide a Firestore eliminar el documento
+            .addOnCompleteListener(this) { entregado -> // Espera la respuesta de Firestore
+                if (entregado.isSuccessful) // Verifica si la eliminación resultó
+                { // Abre el bloque de eliminación exitosa
+                    Toast.makeText(this, "Canción eliminada con éxito", Toast.LENGTH_LONG).show() // Confirma la eliminación al usuario
+                    finish() // Cierra DetalleActivity y vuelve a la lista, que se recarga en onResume
+                } else // En caso de que la eliminación falle
+                { // Abre el bloque de error
+                    Toast.makeText(this, "No se pudo eliminar: ${entregado.exception?.message}", Toast.LENGTH_LONG).show() // Muestra el error y se queda en el Detalle
+                } // Cierra el bloque de error
+            } // Cierra el listener de Firestore
     } // Cierra el método btnEliminarOnClick
 
     fun btnVolverOnClick(view: View) // Método ejecutado al pulsar el botón volver

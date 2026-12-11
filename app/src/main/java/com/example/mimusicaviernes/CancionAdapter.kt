@@ -6,6 +6,8 @@ import android.view.ViewGroup // Importa ViewGroup como contenedor padre de las 
 import android.widget.Button // Importa Button para manejar el botón "+1" de cada canción
 import android.widget.TextView // Importa TextView para mostrar título, artista y reproducciones
 import androidx.recyclerview.widget.RecyclerView // Importa RecyclerView para implementar el adaptador de la lista
+import com.google.firebase.auth.FirebaseAuth // Importa FirebaseAuth para obtener el UID del usuario conectado
+import com.google.firebase.firestore.FirebaseFirestore // Importa FirebaseFirestore para actualizar la canción en la nube
 
 class CancionAdapter(private val canciones: List<Cancion>): // Declara el adaptador que recibe la lista de canciones a mostrar
 RecyclerView.Adapter<CancionAdapter.FilaViewHolder>() // Extiende RecyclerView.Adapter usando FilaViewHolder como ViewHolder
@@ -36,6 +38,11 @@ RecyclerView.Adapter<CancionAdapter.FilaViewHolder>() // Extiende RecyclerView.A
         holder.btnMasUno.setOnClickListener{ // Configura el clic del botón "+1" en la fila
             cancion.veces = cancion.veces+1 // Incrementa en 1 el contador local de reproducciones
             holder.txtVeces.text = "Escuchada ${cancion.veces} veces" // Actualiza el texto mostrado con el nuevo conteo
+            val uid = FirebaseAuth.getInstance().currentUser!!.uid // Obtiene el UID del usuario conectado
+            val db = FirebaseFirestore.getInstance() // Obtiene la instancia de la base de datos Firestore
+            db.collection("usuarios").document(uid).collection("canciones") // Entra a las canciones de ese usuario
+                .document(cancion.id) // Elige el documento de esta canción por su ID
+                .update("veces", cancion.veces) // Guarda en Firestore el nuevo valor de veces
         } // Cierra el listener del botón "+1"
 
         holder.itemView.setOnClickListener{ // Configura el clic sobre toda la fila de la canción
@@ -45,6 +52,7 @@ RecyclerView.Adapter<CancionAdapter.FilaViewHolder>() // Extiende RecyclerView.A
             intent.putExtra("artista", cancion.artista) // Envía el artista de la canción como extra
             intent.putExtra("genero", cancion.genero) // Envía el género musical como extra
             intent.putExtra("veces", cancion.veces) // Envía el número de reproducciones como extra
+            intent.putExtra("id", cancion.id) // Envía el ID del documento para poder eliminarlo en el Detalle
             contexto.startActivity(intent) // Abre DetalleActivity con los datos de la canción
         } // Cierra el listener de clic de la fila
     } // Cierra el método onBindViewHolder
